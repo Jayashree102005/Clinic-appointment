@@ -38,26 +38,28 @@ function App() {
       {!shouldHideNavbar && <Navbar />}
 
       <main className="flex-grow">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/doctors" element={<Doctors />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/service" element={<Services />} />
-          <Route path="/contact" element={<Contact />} />
+        <div key={location.pathname} className="page-transition">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/doctors" element={<Doctors />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/service" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
 
-          <Route path="/patient-dashboard" element={<PatientDashboard />} />
-          <Route path="/medical-records" element={<MedicalRecords />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+            <Route path="/patient-dashboard" element={<PatientDashboard />} />
+            <Route path="/medical-records" element={<MedicalRecords />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
 
-          <Route element={<AdminRoute />}>
-            <Route path="/admin" element={<AdminDashboard />} />
-          </Route>
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
       </main>
     </div>
   );
